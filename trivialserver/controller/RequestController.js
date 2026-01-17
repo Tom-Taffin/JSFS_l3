@@ -1,4 +1,8 @@
 import { URL } from 'url';
+import HtmlFirstResponseBuilder from '../responseBuilder/HtmlFirstResponseBuilder.js';
+import HtmlSecondResponseBuilder from '../responseBuilder/HtmlSecondResponseBuilder.js';
+import JsonResponseBuilder from '../responseBuilder/JsonResponseBuilder.js';
+import Html404ErrorResponseBuilder from '../responseBuilder/Html404ErrorResponseBuilder.js';
 
 export default class RequestController {
 
@@ -16,35 +20,16 @@ export default class RequestController {
     return this.#response;
   }
 
-  handleRequest() {
-    this.prepareResponse();
-    this.buildResponse();
-  }
-
-  prepareResponse() {
-    this.response.statusCode = 200;
-    this.response.setHeader( 'Content-Type' , 'text/html');
-  }
-
-  buildResponse()  {
-
-    this.response.write('<h1>Third node server</h1>');
-
-    // routage "à la main"
-    if (this.#url.pathname == '/') {
-        this.response.write(`<h2>welcome home</h2>`);
-    }
-    else if (this.#url.pathname.startsWith('/first') )
-      this.response.write(`<p>First</p>`);
+  handleRequest()  {
+    if (this.#url.pathname.startsWith('/first') )
+      new HtmlFirstResponseBuilder(this.#request,this.#response).buildResponse();
     else if (this.#url.pathname.startsWith('/second') )
-      this.response.write(`<p>Second</p>`);
+      new HtmlSecondResponseBuilder(this.#request,this.#response).buildResponse();
     else if (this.#url.pathname.startsWith('/json') )
-      this.response.write(`<p>Json</p>`);
+      new JsonResponseBuilder(this.#request,this.#response).buildResponse();
     else {
-      this.response.write(`<p>404 : page /chemin/non/valide not found</p>`);
+      new Html404ErrorResponseBuilder(this.#request,this.#response).buildResponse();
     }
-
-    this.response.end();
   }
 
 }

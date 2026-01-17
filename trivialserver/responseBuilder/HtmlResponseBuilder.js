@@ -1,32 +1,20 @@
-export default class HtmlResponseBuilder {
+import ResponseBuilder from "./ResponseBuilder.js";
 
-  #request;
-  #response;
-  #status;
-  #contentType
+export default class HtmlResponseBuilder extends ResponseBuilder{
 
   constructor(request, response) {
-    super(200, 'text/html');
+    super(request, response, 200, 'text/html');
   }
 
-  get response() {
-    return this.#response;
-  }
-
-  buildResponse() {
-    this.buildHead();
-    this.buildBody();
-    this.buildFoot();
-  }
-  
-
-
-  buildBody() {
-    
+  buildHead() {
+    super.buildHead();
+    this.response.write(`<html><head></head><body>`);
   }
 
   buildFoot() {
-
+    const now = new Date();
+    this.response.write(`<footer>${now.toLocaleString("fr-FR")}</footer></body></html>`);
+    this.response.end();
   }
 
 }

@@ -1,19 +1,15 @@
 export default class ResponseBuilder {
 
-  #request;
-  #response;
-  #status;
-  #contentType
+  request;
+  response;
+  status;
+  contentType
 
   constructor(request, response, status, contentType) {
-    this.#request = request,
-    this.#response = response,
-    this.#status = status,
-    this.#contentType = contentType;
-  }
-
-  get response() {
-    return this.#response;
+    this.request = request,
+    this.response = response,
+    this.status = status,
+    this.contentType = contentType;
   }
 
   buildResponse() {
@@ -23,16 +19,16 @@ export default class ResponseBuilder {
   }
   
   buildHead() {
-    this.response.statusCode = this.#status;
-    this.response.setHeader( 'Content-Type' , this.#contentType);
+    this.response.statusCode = this.status;
+    this.response.setHeader( 'Content-Type' , this.contentType);
   }
 
   buildBody() {
-
+    throw new Error("The buildBody() method must be implemented.");
   }
 
   buildFoot() {
-
+    
   }
 
 }
