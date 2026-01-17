@@ -7,7 +7,8 @@ export default class HtmlSecondResponseBuilder extends HtmlResponseBuilder {
   }
 
   buildBody(){
-    this.response.write(`<p>Second</p>`);
+    this.response.write(`<p class = "ok">Second</p>`);
+    this.response.write(`<img src="./public/img/timoleon_oceanie.jpg" alt="timoleon bien sur"></img>`);
   }
 
 }

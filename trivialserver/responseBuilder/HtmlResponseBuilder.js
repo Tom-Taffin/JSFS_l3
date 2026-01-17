@@ -8,7 +8,7 @@ export default class HtmlResponseBuilder extends ResponseBuilder{
 
   buildHead() {
     super.buildHead();
-    this.response.write(`<html><head></head><body>`);
+    this.response.write(`<html><head><link href="./public/style/style.css" rel="stylesheet" type="text/css"><link href="./public/style/inexistante.css" rel="stylesheet" type="text/css"></head><body>`);
   }
 
   buildFoot() {

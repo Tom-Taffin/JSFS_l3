@@ -3,6 +3,8 @@ import HtmlFirstResponseBuilder from '../responseBuilder/HtmlFirstResponseBuilde
 import HtmlSecondResponseBuilder from '../responseBuilder/HtmlSecondResponseBuilder.js';
 import JsonResponseBuilder from '../responseBuilder/JsonResponseBuilder.js';
 import Html404ErrorResponseBuilder from '../responseBuilder/Html404ErrorResponseBuilder.js';
+import RandomResponseBuilder from '../responseBuilder/RandomResponseBuilder.js';
+import FileResponseBuilder from '../responseBuilder/FileResponseBuilder.js';
 
 export default class RequestController {
 
@@ -27,6 +29,12 @@ export default class RequestController {
       new HtmlSecondResponseBuilder(this.#request,this.#response).buildResponse();
     else if (this.#url.pathname.startsWith('/json') )
       new JsonResponseBuilder(this.#request,this.#response).buildResponse();
+    else if (this.#url.pathname.startsWith('/random') ){
+      new RandomResponseBuilder(this.#request,this.#response).buildResponse();
+    }
+    else if (this.#url.pathname.startsWith('/public') ){
+      new FileResponseBuilder(this.#request,this.#response).buildResponse();
+    }
     else {
       new Html404ErrorResponseBuilder(this.#request,this.#response).buildResponse();
     }
