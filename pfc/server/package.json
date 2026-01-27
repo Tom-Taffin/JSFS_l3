@@ -1,0 +1,13 @@
+{
+  "name": "pfc-server",
+  "version": "1.0.0",
+  "author": "Tom Taffin",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.3"
+  }
+}
