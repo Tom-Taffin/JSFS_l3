@@ -20,7 +20,7 @@ export default class RequestController {
   handleRequest()  {
     const pathname = this.#url.pathname;
     let filePath;
-    let status = 200;
+    let contentType = 'text/html';
 
     if (pathname === '/' ){
         filePath = 'public/index.html';
@@ -32,16 +32,23 @@ export default class RequestController {
         filePath = 'public/pfc.html';
     }
     else {
-        filePath = 'public/error.html';
-        status = 404;
+        filePath = `public${pathname}`;
+        contentType = 'text/plain';
     }
 
-    this.response.statusCode = status;
-    this.response.setHeader( 'Content-Type' , 'text/html');
-
-    const content = readFileSync(filePath);
-    this.response.write(content);
-    this.response.end();
+    try{
+      const content = readFileSync(filePath);
+      this.response.statusCode = 200;
+      this.response.setHeader( 'Content-Type' , contentType);
+      this.response.write(content);
+      this.response.end();
+    } catch(error){
+      const content = readFileSync('public/error.html');
+      this.response.statusCode = 404;
+      this.response.setHeader( 'Content-Type' , 'text/html');
+      this.response.write(content);
+      this.response.end();
+    }
   }
 
 }
