@@ -5,15 +5,29 @@ export default class IOController {
 
     constructor(io) {
         this.#io = io;
-        this.#clients = new Map();
+        this.#clients = new Set();
     }
 
     registerSocket(socket) {
         console.log(`new connection with id ${socket.id}`);
-        this.setupListeners(socket);
+        if(this.#clients.size >= 2){
+            console.log(`Too many players`);
+            console.log(`disconnect: ${socket.id}`);
+            socket.disconnect(true);
+        }
+        else{
+            this.#clients.add(socket);
+            this.setupListeners(socket);
+        }
     }
 
     setupListeners(socket) {
+        socket.on('disconnect', () => this.disconnect(socket));
+    }
+
+    disconnect(socket) {
+        console.log(`${socket.id} is disconnect`);
+        this.#clients.delete(socket);
     }
 
 }

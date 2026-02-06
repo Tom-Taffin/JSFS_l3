@@ -1,4 +1,3 @@
-// client/src/scripts/gameLogic.js
 import io from 'socket.io-client';
 import * as msg from './messageConstants.js';
 
