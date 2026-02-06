@@ -1,3 +1,5 @@
+import * as msg from '../public/scripts/messageConstants.js';
+
 export default class IOController {
 
     #io;
@@ -22,7 +24,7 @@ export default class IOController {
     }
 
     setupListeners(socket) {
-        socket.on('disconnect', () => this.disconnect(socket));
+        socket.on(msg.DISCONNECT, () => this.disconnect(socket));
     }
 
     disconnect(socket) {

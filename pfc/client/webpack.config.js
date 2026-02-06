@@ -47,6 +47,12 @@ module.exports = {
           from: '**/*',
           to: path.resolve(__dirname, '../server/public/style'),
           noErrorOnMissing: true
+        },
+        {
+          context: path.resolve(__dirname, "src"),
+          from: 'scripts/messageConstants.js',
+          to: path.resolve(__dirname, '../server/public/scripts'),
+          noErrorOnMissing: true
         }
       ]
     })
