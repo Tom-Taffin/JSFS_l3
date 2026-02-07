@@ -98,13 +98,13 @@ export default class IOController {
         }
 
         players[0].emit(msg.GAME_RESULT, {
-            result: (winner === 'player1') ? 'won' : ((winner === 'player2') ? 'lost' : 'draw'),
+            result: (winner === 'player1') ? 'won' : ((winner === 'player2') ? 'lost' : 'drew'),
             yourChoice: choice1,
             opponentChoice: choice2
         });
 
         players[1].emit(msg.GAME_RESULT, {
-            result: (winner === 'player2') ? 'won' : ((winner === 'player1') ? 'lost' : 'draw'),
+            result: (winner === 'player2') ? 'won' : ((winner === 'player1') ? 'lost' : 'drew'),
             yourChoice: choice2,
             opponentChoice: choice1
         });

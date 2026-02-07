@@ -58,6 +58,7 @@ export default class GameLogic {
   otherPlayerDeconnection(){
     this.#ui.showMessage("other player has disconnected, waiting to join again");
     this.#ui.disableChoiceButtons();
+    this.#ui.hideRestartButton();
   }
 
   waitOtherPlayerChoice(){
