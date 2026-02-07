@@ -47,8 +47,8 @@ export default class IOController {
     disconnect(socket) {
         console.log(`${socket.id} is disconnect`);
         this.#clients.delete(socket);
-        console.log(`wait other player`);
-        this.#io.emit(msg.WAIT_PLAYER);
+        console.log(`player deconnected: wait new one`);
+        this.#io.emit(msg.PLAYER_DECONNECTION);
     }
 
 }

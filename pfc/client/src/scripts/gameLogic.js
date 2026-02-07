@@ -17,6 +17,7 @@ export default class GameLogic {
     this.#socket.on(msg.GAME_FULL, () => this.gameFull());
     this.#socket.on(msg.WAIT_PLAYER, () => this.waitPlayer());
     this.#socket.on(msg.GAME_READY, () => this.gameReady());
+    this.#socket.on(msg.PLAYER_DECONNECTION, () => this.playerDeconnection());
   }
 
   setupUIListeners() {
@@ -29,7 +30,7 @@ export default class GameLogic {
 
   waitPlayer(){
     console.log("wait other player");
-    this.#ui.showMessage("waiting to second player to join");
+    this.#ui.showMessage("welcome, waiting to second player to join");
     this.#ui.disableChoiceButtons();
   }
 
@@ -37,5 +38,11 @@ export default class GameLogic {
     console.log("game ready !");
     this.#ui.showMessage("game start: choose your move");
     this.#ui.enableChoiceButtons();
+  }
+
+  playerDeconnection(){
+    console.log(`player deconnected: wait new one`);
+    this.#ui.showMessage("other player has disconnected, waiting to join again");
+    this.#ui.disableChoiceButtons();
   }
 }
