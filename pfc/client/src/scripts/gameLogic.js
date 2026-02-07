@@ -21,6 +21,7 @@ export default class GameLogic {
     this.#socket.on(msg.OTHER_PLAYER_DECONNECTION, () => this.otherPlayerDeconnection());
     this.#socket.on(msg.WAIT_OTHER_PLAYER_CHOICE, () => this.waitOtherPlayerChoice());
     this.#socket.on(msg.GAME_RESULT, (res) => this.gameResult(res));
+    this.#socket.on(msg.RESTART_GAME, () => this.restartGame());
   }
 
   setupUIListeners() {
@@ -33,6 +34,11 @@ export default class GameLogic {
         this.#ui.appendMessage(`your move: ${choice}`);
       });
     };
+
+    const restartButton = document.getElementById('restart-btn');
+    restartButton.addEventListener('click', () => {
+      this.#socket.emit(msg.RESTART_GAME);
+    });
   }
 
   gameFull(){
@@ -61,5 +67,10 @@ export default class GameLogic {
   gameResult(res){
     this.#ui.appendMessage(`you play ${res.yourChoice} and ${res.result} against ${res.opponentChoice}`);
     this.#ui.showRestartButton();
+  }
+
+  restartGame(){
+    this.#ui.hideRestartButton();
+    this.gameReady();
   }
 }

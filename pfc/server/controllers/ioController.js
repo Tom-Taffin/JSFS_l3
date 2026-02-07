@@ -43,13 +43,14 @@ export default class IOController {
     setupListeners(socket) {
         socket.on(msg.DISCONNECT, () => this.disconnect(socket));
         socket.on(msg.PLAYER_CHOICE, (choice) => this.playerChoice(socket,choice));
+        socket.on(msg.RESTART_GAME, () => this.restart_game(socket));
     }
 
     disconnect(socket) {
         console.log(`${socket.id} is disconnect`);
         this.#clients.delete(socket);
         this.resetChoice();
-        console.log(`player disconnected: wait new one`);
+        console.log(`player disconnected: wait new player`);
         this.#io.emit(msg.OTHER_PLAYER_DECONNECTION);
     }
 
@@ -57,7 +58,7 @@ export default class IOController {
         console.log(`${socket.id} choice: ${choice}`);
         this.#clients.set(socket,choice);
         if(this.#clients.values().every((value) => value!=null)){
-            console.log("all choice received");
+            console.log("all choices received");
             this.executeGame();
         } else {
             console.log("wait other player choice");
@@ -69,6 +70,12 @@ export default class IOController {
         for(const key of this.#clients.keys()){
             this.#clients.set(key,null);
         }
+    }
+
+    restart_game(){
+        console.log("restart game");
+        this.resetChoice();
+        this.#io.emit(msg.RESTART_GAME);
     }
 
     executeGame(){
