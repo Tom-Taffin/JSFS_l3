@@ -49,7 +49,7 @@ export default class IOController {
         console.log(`${socket.id} is disconnect`);
         this.#clients.delete(socket);
         this.resetChoice();
-        console.log(`player deconnected: wait new one`);
+        console.log(`player disconnected: wait new one`);
         this.#io.emit(msg.OTHER_PLAYER_DECONNECTION);
     }
 
@@ -58,6 +58,7 @@ export default class IOController {
         this.#clients.set(socket,choice);
         if(this.#clients.values().every((value) => value!=null)){
             console.log("all choice received");
+            this.executeGame();
         } else {
             console.log("wait other player choice");
             socket.emit(msg.WAIT_OTHER_PLAYER_CHOICE);
@@ -68,6 +69,40 @@ export default class IOController {
         for(const key of this.#clients.keys()){
             this.#clients.set(key,null);
         }
+    }
+
+    executeGame(){
+        const players = Array.from(this.#clients.keys());
+        const choice1 = this.#clients.get(players[0]);
+        const choice2 = this.#clients.get(players[1]);
+        let winner = null;
+        if (choice1 === choice2) {
+            winner = 'draw';
+        } 
+        else if (
+            (choice1 === 'rock' && choice2 === 'scissors') ||
+            (choice1 === 'paper' && choice2 === 'rock') ||
+            (choice1 === 'scissors' && choice2 === 'paper')
+            ) {
+            winner = 'player1';
+        } 
+        else {
+            winner = 'player2';
+        }
+
+        players[0].emit(msg.GAME_RESULT, {
+            result: (winner === 'player1') ? 'won' : ((winner === 'player2') ? 'lost' : 'draw'),
+            yourChoice: choice1,
+            opponentChoice: choice2
+        });
+
+        players[1].emit(msg.GAME_RESULT, {
+            result: (winner === 'player2') ? 'won' : ((winner === 'player1') ? 'lost' : 'draw'),
+            yourChoice: choice2,
+            opponentChoice: choice1
+        });
+
+        console.log(`Result: ${(winner === 'player1') ? players[0].id + ' win' : (winner === 'player2') ? players[1].id + ' win': 'draw'}`);
     }
 
 }   
