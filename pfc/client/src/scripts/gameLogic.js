@@ -12,8 +12,23 @@ export default class GameLogic {
   }
 
   setupSocketListeners() {
+    this.#socket.on(msg.GAME_FULL, () => this.gameFull());
+    this.#socket.on(msg.WAIT_PLAYER, () => this.waitPlayer());
+    this.#socket.on(msg.GAME_READY, () => this.gameReady());
   }
 
   setupUIListeners() {
+  }
+
+  gameFull(){
+    console.log("game full");
+  }
+
+  waitPlayer(){
+    console.log("wait other player");
+  }
+
+  gameReady(){
+    console.log("game ready !");
   }
 }

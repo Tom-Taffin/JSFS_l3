@@ -1,2 +1,4 @@
 export const DISCONNECT = 'disconnect';
+export const GAME_FULL = 'game_full';
 export const WAIT_PLAYER = 'wait_player';
+export const GAME_READY = 'game_ready';
