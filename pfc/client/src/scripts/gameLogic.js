@@ -1,5 +1,6 @@
 import io from 'socket.io-client';
 import * as msg from './messageConstants.js';
+import UIController from './uiController.js';
 
 export default class GameLogic {
   #socket;
@@ -7,6 +8,7 @@ export default class GameLogic {
 
   constructor() {
     this.#socket = io();
+    this.#ui = new UIController();
     this.setupSocketListeners();
     this.setupUIListeners();
   }
@@ -22,13 +24,18 @@ export default class GameLogic {
 
   gameFull(){
     console.log("game full");
+    this.#ui.showMessage("game full, come back later");
   }
 
   waitPlayer(){
     console.log("wait other player");
+    this.#ui.showMessage("waiting to second player to join");
+    this.#ui.disableChoiceButtons();
   }
 
   gameReady(){
     console.log("game ready !");
+    this.#ui.showMessage("game start: choose your move");
+    this.#ui.enableChoiceButtons();
   }
 }

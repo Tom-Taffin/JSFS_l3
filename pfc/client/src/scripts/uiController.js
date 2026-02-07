@@ -1,0 +1,21 @@
+export default class UIController {
+  
+  showMessage(message) {
+    const displayer = document.getElementById('message');
+    displayer.textContent = message;
+  }
+
+  enableChoiceButtons() {
+    const buttons = document.getElementsByClassName('choice-btn');
+    for (const btn of buttons) {
+        btn.disabled = false;
+    };
+  }
+
+  disableChoiceButtons() {
+    const buttons = document.getElementsByClassName('choice-btn');
+    for (const btn of buttons) {
+        btn.disabled = true;
+    };
+  }
+}
