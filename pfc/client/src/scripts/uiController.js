@@ -2,7 +2,12 @@ export default class UIController {
   
   showMessage(message) {
     const displayer = document.getElementById('message');
-    displayer.textContent = message;
+    displayer.innerHTML = message;
+  }
+
+  appendMessage(message) {
+    const displayer = document.getElementById('message');
+    displayer.innerHTML += "<br>" + message;
   }
 
   enableChoiceButtons() {

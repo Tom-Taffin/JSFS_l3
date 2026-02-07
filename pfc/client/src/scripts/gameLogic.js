@@ -15,9 +15,10 @@ export default class GameLogic {
 
   setupSocketListeners() {
     this.#socket.on(msg.GAME_FULL, () => this.gameFull());
-    this.#socket.on(msg.WAIT_PLAYER, () => this.waitPlayer());
+    this.#socket.on(msg.WAIT_OTHER_PLAYER, () => this.waitOtherPlayer());
     this.#socket.on(msg.GAME_READY, () => this.gameReady());
-    this.#socket.on(msg.PLAYER_DECONNECTION, () => this.playerDeconnection());
+    this.#socket.on(msg.OTHER_PLAYER_DECONNECTION, () => this.otherPlayerDeconnection());
+    this.#socket.on(msg.WAIT_OTHER_PLAYER_CHOICE, () => this.waitOtherPlayerChoice());
   }
 
   setupUIListeners() {
@@ -27,6 +28,8 @@ export default class GameLogic {
         const choice = btn.dataset.choice;
         this.#socket.emit(msg.PLAYER_CHOICE, choice);
         console.log(`my choice: ${choice}`);
+        this.#ui.disableChoiceButtons();
+        this.#ui.appendMessage(`your move: ${choice}`);
       });
     };
   }
@@ -36,7 +39,7 @@ export default class GameLogic {
     this.#ui.showMessage("game full, come back later");
   }
 
-  waitPlayer(){
+  waitOtherPlayer(){
     console.log("wait other player");
     this.#ui.showMessage("welcome, waiting to second player to join");
     this.#ui.disableChoiceButtons();
@@ -48,9 +51,13 @@ export default class GameLogic {
     this.#ui.enableChoiceButtons();
   }
 
-  playerDeconnection(){
+  otherPlayerDeconnection(){
     console.log(`player deconnected: wait new one`);
     this.#ui.showMessage("other player has disconnected, waiting to join again");
     this.#ui.disableChoiceButtons();
+  }
+
+  waitOtherPlayerChoice(){
+    this.#ui.appendMessage("waiting for second player to play");
   }
 }

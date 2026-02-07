@@ -7,13 +7,13 @@ export default class IOController {
 
     constructor(io) {
         this.#io = io;
-        this.#clients = new Set();
+        this.#clients = new Map();
     }
 
     registerSocket(socket) {
         console.log(`new connection with id ${socket.id}`);
         if (this.acceptPlayer(socket)){
-            this.#clients.add(socket);
+            this.#clients.set(socket,null);
             this.setupListeners(socket);
             this.checkGameReady(socket);
         }
@@ -33,7 +33,7 @@ export default class IOController {
     checkGameReady(socket){
         if(this.#clients.size == 1){
             console.log(`wait other player`);
-            socket.emit(msg.WAIT_PLAYER);
+            socket.emit(msg.WAIT_OTHER_PLAYER);
         } else{
             console.log(`game ready !`);
             this.#io.emit(msg.GAME_READY);
@@ -48,12 +48,26 @@ export default class IOController {
     disconnect(socket) {
         console.log(`${socket.id} is disconnect`);
         this.#clients.delete(socket);
+        this.resetChoice();
         console.log(`player deconnected: wait new one`);
-        this.#io.emit(msg.PLAYER_DECONNECTION);
+        this.#io.emit(msg.OTHER_PLAYER_DECONNECTION);
     }
 
     playerChoice(socket,choice){
         console.log(`${socket.id} choice: ${choice}`);
+        this.#clients.set(socket,choice);
+        if(this.#clients.values().every((value) => value!=null)){
+            console.log("all choice received");
+        } else {
+            console.log("wait other player choice");
+            socket.emit(msg.WAIT_OTHER_PLAYER_CHOICE);
+        }
     }
 
-}
+    resetChoice(){
+        for(const key of this.#clients.keys()){
+            this.#clients.set(key,null);
+        }
+    }
+
+}   
