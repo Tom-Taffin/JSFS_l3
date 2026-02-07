@@ -21,6 +21,14 @@ export default class GameLogic {
   }
 
   setupUIListeners() {
+    const choiceButtons = document.getElementsByClassName('choice-btn');
+    for(const btn of choiceButtons){
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.choice;
+        this.#socket.emit(msg.PLAYER_CHOICE, choice);
+        console.log(`my choice: ${choice}`);
+      });
+    };
   }
 
   gameFull(){

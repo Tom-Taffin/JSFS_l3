@@ -42,6 +42,7 @@ export default class IOController {
 
     setupListeners(socket) {
         socket.on(msg.DISCONNECT, () => this.disconnect(socket));
+        socket.on(msg.PLAYER_CHOICE, (choice) => this.playerChoice(socket,choice));
     }
 
     disconnect(socket) {
@@ -49,6 +50,10 @@ export default class IOController {
         this.#clients.delete(socket);
         console.log(`player deconnected: wait new one`);
         this.#io.emit(msg.PLAYER_DECONNECTION);
+    }
+
+    playerChoice(socket,choice){
+        console.log(`${socket.id} choice: ${choice}`);
     }
 
 }
