@@ -23,4 +23,14 @@ export default class UIController {
         btn.disabled = true;
     };
   }
+
+  hideRestartButton() {
+    const btn = document.getElementById('restart-btn');
+    btn.style.display = 'none';
+  }
+
+  showRestartButton() {
+    const btn = document.getElementById('restart-btn');
+    btn.style.display = '';
+  }
 }

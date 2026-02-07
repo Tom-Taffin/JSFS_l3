@@ -9,6 +9,7 @@ export default class GameLogic {
   constructor() {
     this.#socket = io();
     this.#ui = new UIController();
+    this.#ui.hideRestartButton();
     this.setupSocketListeners();
     this.setupUIListeners();
   }
@@ -59,5 +60,6 @@ export default class GameLogic {
 
   gameResult(res){
     this.#ui.appendMessage(`you play ${res.yourChoice} and ${res.result} against ${res.opponentChoice}`);
+    this.#ui.showRestartButton();
   }
 }
