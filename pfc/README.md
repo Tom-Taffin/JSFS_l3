@@ -18,7 +18,7 @@ npm install
 npm install
 ```
 
-## Développement
+## Exécution
 
 **Build client :**
 
@@ -37,7 +37,7 @@ npm install nodemon --global
 nodemon
 ```
 
-**Accès :**
+## Connexion
 
 - Ouvrir http://localhost:8080 dans 2 navigateurs
 - Cliquer sur "Jouer" sur les 2 navigateurs
