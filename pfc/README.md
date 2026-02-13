@@ -1,29 +1,36 @@
 # Pierre-Feuille-Ciseaux Multijoueur
 
-Jeu Pierre-Feuille-Ciseaux en temps réel pour 2 joueurs.
+Jeu du Pierre-Feuille-Ciseaux en temps réel pour 2 joueurs.
+
+## Prérequis
+
+node.js doit être installé sur votre machine.
 
 ## Installation
+
 ```bash
 # Installer les dépendances du serveur
-cd server
+# Dans pfc/server
 npm install
 
 # Installer les dépendances du client
-cd ../client
+# Dans pfc/client
 npm install
 ```
 
 ## Développement
 
-**Terminal 1 - Build client automatique :**
+**Build client :**
+
 ```bash
-cd client
-npm run watch
+# Dans pfc/client
+npm run build
 ```
 
-**Terminal 2 - Serveur :**
+**Lancement du serveur :**
+
 ```bash
-cd server
+# Dans pfc/server
 # Intaller nodemon en global si nécessaire
 npm install nodemon --global
 # Lancer nodemon
@@ -31,12 +38,13 @@ nodemon
 ```
 
 **Accès :**
+
 - Ouvrir http://localhost:8080 dans 2 navigateurs
 - Cliquer sur "Jouer" sur les 2 navigateurs
 
-
 ## Jouer en réseau local
 
-1. Lancer le serveur sur un PC
-2. Récupérer l'IP : `ip a`
-3. Sur un autre PC : ouvrir `http://IP_DU_SERVEUR:8080`
+1. Lancer le serveur sur une machine.
+2. Récupérer l'IP de cette machine : `ip a`.
+3. Ouvrir http://localhost:8080 dans un navigateur sur cette machine.
+4. Sur une autre machine : ouvrir `http://IP_DU_SERVEUR:8080` dans un navigateur.
