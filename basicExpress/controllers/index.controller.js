@@ -2,10 +2,6 @@ const path = require('path');
 
 class IndexController {
 
-  constructor() {
-    this.home = this.home.bind(this);
-  }
-
   home(req, res) {
     res.render('index', { title: 'Express' }); 
   }
