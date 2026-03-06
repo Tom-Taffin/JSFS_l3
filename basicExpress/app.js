@@ -6,6 +6,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index.route');
 var jsonRouter = require('./routes/json.route');  
+var taskRouter = require('./routes/task.route');  
 
 const error = require('./middlewares/error.middleware');  
 
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // install middlewares for routes
 app.use('/', indexRouter);
 app.use('/json', jsonRouter);
+app.use('/task', taskRouter);
 
 // in all other cases use error route middleware
 app.use(error);
