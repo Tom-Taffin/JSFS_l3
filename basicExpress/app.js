@@ -27,6 +27,6 @@ app.use('/', indexRouter);
 app.use('/json', jsonRouter);
 
 // in all other cases use error route middleware
-app.use(error);;
+app.use(error);
 
 module.exports = app;

@@ -14,6 +14,10 @@ class IndexController {
     res.sendFile(path.join(__dirname,'../public/html/second.html'));
   }
 
+  todo(req, res) {
+    res.sendFile(path.join(__dirname,'../public/todo.html'));
+  }
+
 }
 
 module.exports = new IndexController();
