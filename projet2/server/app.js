@@ -4,11 +4,10 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-var indexRouter = require('./routes/index');
+var indexRouter = require('./routes/index.route');
+const accessRouter = require('./routes/access.route');
 
 const error = require('./middlewares/error.middleware');
-
-require('./controllers/db.controller');
 
 var app = express();
 
@@ -23,6 +22,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/access', accessRouter);
 
 // in all other cases use error route middleware
 app.use(error);

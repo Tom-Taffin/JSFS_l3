@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 /*sales Schema*/
 const usersSchema = new mongoose.Schema({
    name : { type: String, required: true },
+   login:    { type: String, required: true, unique: true },
+   password: { type: String, required: true },
    money : { type: Number, default: 200 }
 });
 
