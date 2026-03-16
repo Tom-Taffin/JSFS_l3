@@ -8,6 +8,8 @@ var indexRouter = require('./routes/index');
 
 const error = require('./middlewares/error.middleware');
 
+require('./controllers/db.controller');
+
 var app = express();
 
 // view engine setup
