@@ -1,7 +1,18 @@
+# Projet 2
+
 ## Lancer projet
 
-Depuis la racine : `mongod --dbpath ./dbData`
+Depuis la racine :
 
-Depuis client : `npm run watch`
+`mkdir dbData`
+`mongod --dbpath ./dbData`
 
-Depuis server : `nodemon`
+Depuis client :
+
+`npm install`
+`npm run watch`
+
+Depuis server :
+
+`npm install`
+`nodemon`
