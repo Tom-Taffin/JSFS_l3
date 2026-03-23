@@ -1,15 +1,12 @@
-let username;
+import * as api from './api.js';
+import * as ui from './ui.js';
 
 const setup = async () => {
-  const response = await fetch('/user');
-  if (!response.ok) {
-    window.location.href = '/access/login';
-    return;
-  }
-  const user = await response.json();
-  document.getElementById('username').textContent = `Bonjour ${user.name}`;
-  document.getElementById('money').textContent = `Vous avez ${user.money}€`;
+  await ui.displayUserInfo();
+  await ui.displayUserItems();
+  await ui.displayOthersItems();
   document.getElementById('logout').addEventListener('click', logout);
+  document.getElementById('sellBtn').addEventListener('click', sellItem);
 }
 window.addEventListener('DOMContentLoaded', setup);
 
@@ -17,8 +14,21 @@ const logout = async () => {
   const requestOptions = {
                          method :'GET',
                        };
-  const response = await fetch(`/access/logout`, requestOptions);
-  if (response.ok) {
-    window.location.href= '/';
+  await fetch(`/access/logout`, requestOptions);
+  window.location.href= '/access/login';
+}
+
+const sellItem = async () => {
+  const desc = document.getElementById('description').value;
+  const price = parseInt(document.getElementById('price').value);
+  document.getElementById('errorMsg').textContent = '';
+  const response = await api.createItem(desc, price);
+  if (!response.ok){
+    const error = await response.json();
+    document.getElementById('errorMsg').textContent = error.message;
+    return;
   }
+  document.getElementById('description').value = '';
+  document.getElementById('price').value = '';
+  await ui.displayUserItems();
 }

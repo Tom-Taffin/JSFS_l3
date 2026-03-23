@@ -7,14 +7,28 @@
 </head>
 
 <body>
-  <h1>Index</h1>
+  <div id="profil">
+    <div id="userinfo"></div>
+    <button id="logout">logout</button>
+  </div>
 
-  <div id="username"></div>
+  <section>
+    <h2>Mes objets en vente</h2>
+    <div id="myItems"></div>
+  </section>
 
-  <div id="money"></div>
+  <section>
+    <h2>Mettre un objet en vente</h2>
+    <input type="text" id="description" placeholder="Description"/>
+    <input type="number" min="1" id="price" placeholder="Prix" required/>
+    <button id="sellBtn">Mettre en vente</button>
+    <div id="errorMsg"></div>
+  </section>
 
-  <button id="logout">logout</button>
-
+  <section>
+    <h2>Objets disponibles</h2>
+    <div id="othersItems"></div>
+  </section>
 </body>
 
 </html>
