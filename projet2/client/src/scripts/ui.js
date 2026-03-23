@@ -17,10 +17,11 @@ export const displayUserItems = async () => {
 
 export const displayOthersItems = async () => {
   const items = await api.getOthersItems();
+  const user = await api.getUser();
   const othersItems = document.getElementById('othersItems');
   othersItems.textContent = '';
   items.forEach(item => {
-    const itemDiv = createOthersItemDiv(item);
+    const itemDiv = createOthersItemDiv(item, user);
     othersItems.appendChild(itemDiv);
   });
 }
@@ -31,9 +32,11 @@ const createMyItemDiv = item => {
   return itemDiv;
 }
 
-const createOthersItemDiv = item => {
+const createOthersItemDiv = (item, user) => {
   const itemDiv = createItemDiv(item);
-  itemDiv.appendChild(createBuyButton(item));
+  if(user.money >= item.price){
+    itemDiv.appendChild(createBuyButton(item));
+  }
   return itemDiv;
 }
 
