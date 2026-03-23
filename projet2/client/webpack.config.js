@@ -3,10 +3,14 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require("copy-webpack-plugin");
 const PRODUCTION = true;
 module.exports = {
-  entry: path.resolve(__dirname, './src/scripts/main.js'),
+  entry: {
+    login: './src/scripts/login.js',
+    register: './src/scripts/register.js',
+    index: './src/scripts/index.js',
+  },
   output: {
     path: path.resolve(__dirname, '../server/public'),
-    filename: 'scripts/bundle.js'
+    filename: 'scripts/[name].bundle.js'
   },
   mode :  (PRODUCTION ? 'production' : 'development'),
   devtool : (PRODUCTION ? undefined : 'eval-source-map'),
@@ -24,18 +28,22 @@ module.exports = {
   },
   plugins: [
     new HtmlWebpackPlugin({
+      template: './src/login.html',
+      filename: 'login.html',
+      chunks: ['login'],
+    }),
+    new HtmlWebpackPlugin({
+      template: './src/register.html',
+      filename: 'register.html',
+      chunks: ['register'],
+    }),
+    new HtmlWebpackPlugin({
       template: "./src/index.html",
-      filename: "./index.html"
+      filename: "./index.html",
+      chunks: ['index'],
     }),
     new CopyPlugin({
       patterns: [
-        {
-          context: path.resolve(__dirname, "src"),
-          from: '**/*.html',
-          to: path.resolve(__dirname, '../server/public'),
-          globOptions: {ignore: ['**/index.html']},
-          noErrorOnMissing: true
-        },
         {
           context: path.resolve(__dirname, "src", "images"),
           from: '**/*',
@@ -43,9 +51,9 @@ module.exports = {
           noErrorOnMissing: true
         },
         {
-          context: path.resolve(__dirname, "src", "style"),
+          context: path.resolve(__dirname, "src", "styles"),
           from: '**/*',
-          to: path.resolve(__dirname, '../server/public/style'),
+          to: path.resolve(__dirname, '../server/public/styles'),
           noErrorOnMissing: true
         }
       ]

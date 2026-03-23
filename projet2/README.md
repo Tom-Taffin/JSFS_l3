@@ -16,3 +16,7 @@ Depuis server :
 
 `npm install`
 `nodemon`
+
+Dans un navigateur :
+
+`http://localhost:3000/`
