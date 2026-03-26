@@ -1,8 +1,7 @@
 export const getUser = async () => {
   const response = await fetch('/user');
-  if (!response.status === 401) {
+  if (response.status == 401) {
     window.location.href = '/access/login';
-    return;
   }
   const user = await response.json();
   return user;
