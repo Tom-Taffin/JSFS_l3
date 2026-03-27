@@ -2,7 +2,7 @@ const Users = require('../models/users.model').model;
 const path = require('path');
 
 const home =
-  (req, res) => res.sendFile(path.join(__dirname,'../public/html/index.html'));
+  (req, res) => res.sendFile(path.join(__dirname,'../public/sellApp.html'));
 
 const user = async (req, res) => {
   const user = await Users.findById(req.userId);

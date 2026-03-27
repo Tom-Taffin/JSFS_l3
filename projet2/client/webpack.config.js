@@ -6,7 +6,7 @@ module.exports = {
   entry: {
     login: './src/scripts/login.js',
     register: './src/scripts/register.js',
-    index: './src/scripts/index.js',
+    sellApp: './src/scripts/sellApp.js',
   },
   output: {
     path: path.resolve(__dirname, '../server/public'),
@@ -38,9 +38,9 @@ module.exports = {
       chunks: ['register'],
     }),
     new HtmlWebpackPlugin({
-      template: "./src/index.html",
-      filename: "./index.html",
-      chunks: ['index'],
+      template: "./src/sellApp.html",
+      filename: "./sellApp.html",
+      chunks: ['sellApp'],
     }),
     new CopyPlugin({
       patterns: [
