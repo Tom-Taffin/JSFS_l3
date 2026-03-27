@@ -84,7 +84,16 @@ const createBuyButton = item => {
 }
 
 const buyItem = async purchasedItemId => {
-  await api.buyItem(purchasedItemId);
+  const lastPurchasedItem = await api.buyItem(purchasedItemId);
   await displayUserInfo();
   await displayOthersItems();
+  displayLastPurchasedItem(lastPurchasedItem);
+}
+
+const displayLastPurchasedItem = item => {
+  const itemDiv = document.getElementById('lastPurchasedItem');
+  itemDiv.textContent = '';
+  itemDiv.className = 'item';
+  itemDiv.appendChild(createDescriptionDiv(item));
+  itemDiv.appendChild(createPriceDiv(item));
 }

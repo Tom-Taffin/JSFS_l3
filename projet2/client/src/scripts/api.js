@@ -65,4 +65,5 @@ export const buyItem = async purchasedItemId => {
   if (response.status == 401) {
     window.location.href= '/access/login';
   }
+  return await response.json();
 }

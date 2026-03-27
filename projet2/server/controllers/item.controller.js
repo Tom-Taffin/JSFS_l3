@@ -25,10 +25,6 @@ const createItem = async (req, res) => {
 
 const deleteItem = async (req, res) => {
   try {
-    const item = await Items.findById(req.params.itemId);
-    if (item.sellerId.toString() !== req.userId){
-      return res.status(403).json({ message: 'can\'t delete other item' });
-    }
     await Items.findByIdAndDelete(req.params.itemId);
     res.status(200).end(null);
   }
