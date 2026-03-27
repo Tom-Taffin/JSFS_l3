@@ -7,6 +7,7 @@ var logger = require('morgan');
 var indexRouter = require('./routes/index.route');
 const accessRouter = require('./routes/access.route');
 const itemRouter = require('./routes/item.route');
+const userRouter = require('./routes/user.route');
 
 const error = require('./middlewares/error.middleware');
 
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/access', accessRouter);
 app.use('/item', itemRouter);
+app.use('/user', userRouter);
 
 // in all other cases use error route middleware
 app.use(error);
