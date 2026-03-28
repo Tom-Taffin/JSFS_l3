@@ -109,6 +109,10 @@ input {
     color: #2a71a1;
 }
 
+input.itemPrice {
+    width: 70px;
+}
+
 button.deleteItem {
     flex-shrink: 0;
     background: none;

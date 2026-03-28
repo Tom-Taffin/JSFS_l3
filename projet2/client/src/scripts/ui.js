@@ -28,12 +28,14 @@ export const displayOthersItems = async () => {
 
 const createMyItemDiv = item => {
   const itemDiv = createItemDiv(item);
+  itemDiv.appendChild(createPriceInput(item));
   itemDiv.appendChild(createDeleteButton(item));
   return itemDiv;
 }
 
 const createOthersItemDiv = (item, user) => {
   const itemDiv = createItemDiv(item);
+  itemDiv.appendChild(createPriceDiv(item));
   if(user.money >= item.price){
     itemDiv.appendChild(createBuyButton(item));
   }
@@ -44,7 +46,6 @@ const createItemDiv = item => {
   const itemDiv = document.createElement('div');
   itemDiv.className = 'item';
   itemDiv.appendChild(createDescriptionDiv(item));
-  itemDiv.appendChild(createPriceDiv(item));
   return itemDiv;
 }
 
@@ -60,6 +61,29 @@ const createPriceDiv = item => {
   priceDiv.className = 'itemPrice';
   priceDiv.textContent = `${item.price}€`;
   return priceDiv;
+}
+
+const createPriceInput = item => {
+  const priceInput = document.createElement('input');
+  priceInput.className = 'itemPrice';
+  priceInput.type="number";
+  priceInput.min="1";
+  priceInput.value = `${item.price}`;
+  priceInput.addEventListener('change', () => changePrice(item, priceInput));
+  return priceInput;
+}
+
+const changePrice = async (item, input) => {
+  const newPrice = parseInt(input.value);
+  if (!newPrice || newPrice <= 0) {
+    input.value = item.price;
+    return;
+  }
+  const response = await api.updateItemPrice(item._id, newPrice);
+  if (!response.ok){
+    input.value = item.price;
+    return;
+  }
 }
 
 const createDeleteButton = item => {

@@ -67,3 +67,16 @@ export const buyItem = async purchasedItemId => {
   }
   return await response.json();
 }
+
+export const updateItemPrice = async (itemId, price) => {
+  const requestOptions = {
+    method: 'PUT' ,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ price: price })      
+  };
+  const response = await fetch(`/item/${itemId}`, requestOptions);
+  if (response.status == 401) {
+    window.location.href= '/access/login';
+  }
+  return response;
+}

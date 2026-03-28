@@ -50,8 +50,20 @@ const buyItem = async (req, res) => {
   }
 }
 
+const updateItemPrice = async (req, res) => {
+  const newPrice = { ...req.body };
+  try {
+    await Items.findByIdAndUpdate(req.params.itemId ,newPrice);
+    res.status(200).json({ message: 'Prix mis à jour' });
+  }
+  catch (error) {
+    res.status(400).json(error);
+  }
+}
+
 module.exports.getUserItems = getUserItems;
 module.exports.getOthersItems = getOthersItems;
 module.exports.createItem = createItem;
 module.exports.deleteItem = deleteItem;
 module.exports.buyItem = buyItem;
+module.exports.updateItemPrice = updateItemPrice;
