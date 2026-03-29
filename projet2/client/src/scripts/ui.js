@@ -84,6 +84,7 @@ const changePrice = async (item, input) => {
     input.value = item.price;
     return;
   }
+  displayUserItems();
 }
 
 const createDeleteButton = item => {
