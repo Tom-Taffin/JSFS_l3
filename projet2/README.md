@@ -68,6 +68,10 @@ L'application est accessible sur [http://localhost:3000](http://localhost:3000).
 
 ## Utilisation
 
+### Accéder à l'application
+
+Rendez-vous sur [http://localhost:3000/](http://localhost:3000/) pour accéder à l'application. Si vous n'êtes pas connecté, vous serez redirigé vers [http://localhost:3000/access/login](http://localhost:3000/access/login) pour vous connecter.
+
 ### Créer un compte
 
 Rendez-vous sur [http://localhost:3000/access/register](http://localhost:3000/access/register) et remplissez le formulaire. Chaque nouvel utilisateur commence avec **200 €**.
@@ -104,7 +108,7 @@ Après connexion, un cookie JWT est posé automatiquement et reste valide **10 m
 
 | Méthode | Route | Auth | Description |
 |---|---|---|---|
-| GET | `/` | Non | Acceder à l'application de vente' |
+| GET | `/` | Non | Acceder à l'application de vente |
 | GET | `/access/register` | Non | Acceder à la page de création de compte |
 | GET | `/access/login` | Non | Acceder à la page de connexion |
 | POST | `/access/register` | Non | Créer un compte |
