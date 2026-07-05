@@ -1,5 +1,6 @@
 # Projet JavaScript Full Stack
-Ce dépôt contient plusieurs exercices et projets mais le complet est projet2.
+
+Ce dépôt contient plusieurs exercices et projets mais le plus complet est projet2.
 
 Ce projet est une application de vente entre utilisateurs. Chaque utilisateur peut mettre ses objets en vente, acheter ceux des autres, et gérer ses annonces en temps réel sans rechargement de page (Single Page Application).
 
